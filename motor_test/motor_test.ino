@@ -20,5 +20,8 @@ void loop() {
   analogWrite(pwm,255);
   delay(1000);
 
+  analogWrite(pwm,0);
+  delay(1000);
+
 
 }

@@ -68,6 +68,18 @@ void sendPs4CanFrame() {
   tx_msg.data[6] = static_cast<uint8_t>(PS4.L2Value());
   tx_msg.data[7] = static_cast<uint8_t>(PS4.R2Value());
 
+  // 1行にまとめて見やすく出力（10進数 + 16進数）
+  char log_buf[160];
+  snprintf(
+      log_buf, sizeof(log_buf),
+      "CAN[0x%03X] L:(%3u,%3u) R:(%3u,%3u) Act:0x%02X Dpad:0x%02X L2:%3u R2:%3u",
+      tx_msg.identifier,
+      tx_msg.data[0], tx_msg.data[1],
+      tx_msg.data[2], tx_msg.data[3],
+      tx_msg.data[4], tx_msg.data[5],
+      tx_msg.data[6], tx_msg.data[7]);
+  Serial.println(log_buf);
+
   twai_transmit(&tx_msg, pdMS_TO_TICKS(5));
 }
 

@@ -78,9 +78,18 @@ void sendPs4CanFrame() {
       tx_msg.data[2], tx_msg.data[3],
       tx_msg.data[4], tx_msg.data[5],
       tx_msg.data[6], tx_msg.data[7]);
-  Serial.println(log_buf);
+  Serial.print(log_buf);
 
-  twai_transmit(&tx_msg, pdMS_TO_TICKS(5));
+  esp_err_t err = twai_transmit(&tx_msg, pdMS_TO_TICKS(10));
+  if (err != ESP_OK) {
+    twai_status_info_t status = {};
+    twai_get_status_info(&status);
+    Serial.printf("CAN tx failed (%d) state=%d tx_err=%lu rx_err=%lu\n",
+                  static_cast<int>(err),
+                  static_cast<int>(status.state),
+                  static_cast<unsigned long>(status.tx_error_counter),
+                  static_cast<unsigned long>(status.rx_error_counter));
+  }
 }
 
 void setup() {
